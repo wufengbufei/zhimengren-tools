@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV &amp; JSON to SQL INSERT / Markdown Table Converter | Zhimengren Tools</title>
+  <meta name="description" content="Convert CSV or JSON arrays into clean SQL INSERT statements, Markdown tables, or Excel UTF-8 BOM CSV locally in your browser." />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+    textarea { width: 100%; min-height: 260px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; align-items: center; }
+    input[type="text"], select { background: #1f2937; color: #f8fafc; border: 1px solid #374151; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">← Zhimengren Tools</a>
+      <a class="btn btn-primary" href="https://www.creem.io/product/prod_CexHTkmjqUi0ynGshXpX5" target="_blank" rel="noopener noreferrer">Get TableSnap Pro ($9.90)</a>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <h1>CSV / JSON → SQL &amp; Markdown Table Converter</h1>
+    <p class="section-sub">100% local in-browser conversion (free up to 50 rows). Want 1-click extraction directly from any webpage table? Try <a href="https://www.creem.io/product/prod_CexHTkmjqUi0ynGshXpX5" style="color:#34d399">TableSnap Pro</a>.</p>
+
+    <div class="bar">
+      <select id="mode">
+        <option value="sql">Output: SQL INSERT</option>
+        <option value="md">Output: Markdown Table</option>
+        <option value="csv">Output: Excel UTF-8 CSV</option>
+      </select>
+      <input id="table-name" type="text" value="users" placeholder="SQL table name" />
+      <button id="run-btn" class="btn btn-primary" type="button">Convert</button>
+      <button id="copy-btn" class="btn btn-secondary" type="button">Copy Output</button>
+      <span id="msg" class="desc"></span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <p class="desc" style="margin-bottom:6px">Input (JSON array or CSV):</p>
+        <textarea id="inp">[{"id":1,"name":"Alice","plan":"Pro"},{"id":2,"name":"Bob","plan":"Free"}]</textarea>
+      </div>
+      <div>
+        <p class="desc" style="margin-bottom:6px">Output:</p>
+        <textarea id="out" readonly></textarea>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const inp = document.getElementById("inp");
+    const out = document.getElementById("out");
+    const mode = document.getElementById("mode");
+    const tbl = document.getElementById("table-name");
+    const msg = document.getElementById("msg");
+
+    function parseInput(raw) {
+      const text = raw.trim();
+      if (!text) return [];
+      if (text.startsWith("[")) {
+        const arr = JSON.parse(text);
+        if (!Array.isArray(arr) || !arr.length) return [];
+        const cols = Object.keys(arr[0]);
+        return [cols, ...arr.slice(0, 50).map(r => cols.map(c => r[c] ?? ""))];
+      }
+      return text.split(/\r?\n/).filter(Boolean).slice(0, 51).map(l => l.split(",").map(s => s.trim()));
+    }
+
+    function convert() {
+      try {
+        const rows = parseInput(inp.value);
+        if (rows.length < 2) { out.value = ""; msg.textContent = "Need header + at least 1 row."; return; }
+        const [hdr, ...body] = rows;
+        if (mode.value === "md") {
+          const line = r => "| " + r.map(v => String(v).replace(/\|/g, "\\|")).join(" | ") + " |";
+          out.value = [line(hdr), line(hdr.map(() => "---")), ...body.map(line)].join("\n");
+        } else if (mode.value === "csv") {
+          out.value = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        } else {
+          const name = (tbl.value || "my_table").replace(/[^a-zA-Z0-9_]/g, "_");
+          const cols = hdr.join(", ");
+          out.value = body.map(r => {
+            const vals = r.map(v => typeof v === "number" ? v : `'${String(v).replace(/'/g, "''")}'`).join(", ");
+            return `INSERT INTO ${name} (${cols}) VALUES (${vals});`;
+          }).join("\n");
+        }
+        msg.textContent = `Converted ${body.length} row(s).`;
+      } catch (e) {
+        msg.textContent = "Parse error: check JSON/CSV format.";
+      }
+    }
+
+    document.getElementById("run-btn").addEventListener("click", convert);
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(out.value);
+      msg.textContent = "Copied!";
+    });
+    convert();
+  </script>
+</body>
+</html>

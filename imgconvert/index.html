@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk WebP, AVIF &amp; SVG to PNG/JPG Converter — 100% Local | Zhimengren Tools</title>
+  <meta name="description" content="Convert WebP, AVIF, and SVG images to PNG or JPG locally in your browser. Zero server uploads, instant download." />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-top: 24px; }
+    .drop { border: 2px dashed #334155; border-radius: 10px; padding: 32px; text-align: center; cursor: pointer; color: var(--muted); display: block; }
+    .drop:hover { border-color: var(--primary); color: var(--text); }
+    .controls-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; align-items: center; }
+    select, button { background: #1f2937; color: var(--text); border: 1px solid #374151; border-radius: 8px; padding: 9px 14px; font-size: 14px; }
+    .results { display: grid; gap: 10px; margin-top: 16px; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">← Zhimengren Tools</a>
+      <a class="btn btn-primary" href="https://www.creem.io/product/prod_5aP85fPjWwbzn8ONrjrKTk" target="_blank" rel="noopener noreferrer">Get PixVault Pro ($9.90)</a>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <h1>Bulk WebP / AVIF / SVG → PNG &amp; JPG Converter</h1>
+    <p class="section-sub">100% client-side conversion. Your images never leave your device. Free up to 5 files per batch (need unlimited webpage bulk grab + ZIP? Get <a href="https://www.creem.io/product/prod_5aP85fPjWwbzn8ONrjrKTk" style="color:#34d399">PixVault Pro</a>).</p>
+
+    <div class="tool-box">
+      <label class="drop" for="img-files">
+        <span>Drop WebP, AVIF, SVG, PNG, or JPG files here (up to 5 free per batch)</span>
+        <input id="img-files" type="file" accept="image/*" multiple hidden />
+      </label>
+
+      <div class="controls-row">
+        <label>Output format:
+          <select id="out-fmt">
+            <option value="image/png">PNG (.png)</option>
+            <option value="image/jpeg">JPG (.jpg)</option>
+            <option value="image/webp">WebP (.webp)</option>
+          </select>
+        </label>
+        <button id="convert-btn" class="btn btn-primary" type="button">Convert &amp; Download All</button>
+        <span id="status-msg" class="desc"></span>
+      </div>
+
+      <div id="results" class="results"></div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById("img-files");
+    const fmt = document.getElementById("out-fmt");
+    const btn = document.getElementById("convert-btn");
+    const results = document.getElementById("results");
+    const statusMsg = document.getElementById("status-msg");
+    let selectedFiles = [];
+
+    input.addEventListener("change", () => {
+      selectedFiles = Array.from(input.files).slice(0, 5);
+      statusMsg.textContent = input.files.length > 5
+        ? `Selected first 5 of ${input.files.length} files (free batch limit).`
+        : `${selectedFiles.length} file(s) ready.`;
+      results.innerHTML = selectedFiles.map(f => `<div class="row-item"><span>${f.name}</span><span>${Math.round(f.size/1024)} KB</span></div>`).join("");
+    });
+
+    btn.addEventListener("click", async () => {
+      if (!selectedFiles.length) { statusMsg.textContent = "Please select images first."; return; }
+      const mime = fmt.value;
+      const ext = mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp";
+      for (const file of selectedFiles) {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth || 1024;
+        c.height = img.naturalHeight || 1024;
+        const ctx = c.getContext("2d");
+        if (mime === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height); }
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = file.name.replace(/\.[^.]+$/, "") + "." + ext;
+        a.href = c.toDataURL(mime, 0.92);
+        a.click();
+      }
+      statusMsg.textContent = `Converted ${selectedFiles.length} file(s) to .${ext}!`;
+    });
+  </script>
+</body>
+</html>
