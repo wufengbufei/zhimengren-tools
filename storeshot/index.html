@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoreShot — Chrome Web Store &amp; SaaS Screenshot Studio</title>
+  <meta name="description" content="Generate store-ready 1280x800 screenshots, 440x280 promo tiles, and Product Hunt hero images 100% locally in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="../">← Zhimengren Tools</a>
+      <h1>StoreShot Studio</h1>
+      <span id="plan-pill" class="pill pill-free">FREE</span>
+    </div>
+    <div class="topbar-right">
+      <button id="open-pro-btn" class="btn btn-accent">Unlock Pro ($19)</button>
+      <button id="export-btn" class="btn btn-primary">Download PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls">
+      <section class="panel">
+        <h2>1. Upload Screenshot</h2>
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <span>Drop PNG/JPG/WebP here or click to upload</span>
+          <input id="file-input" type="file" accept="image/*" hidden />
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>2. Store Preset Size</h2>
+        <select id="preset-select">
+          <option value="1280x800">Chrome / Edge Screenshot (1280 × 800)</option>
+          <option value="440x280">Chrome / Edge Small Promo (440 × 280)</option>
+          <option value="1200x630">Product Hunt / OG Hero (1200 × 630)</option>
+          <option value="1080x1080">Square Cover / X Card (1080 × 1080)</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <h2>3. Headline &amp; Copy</h2>
+        <label class="field">
+          <span>Headline</span>
+          <input id="headline-input" type="text" value="Export Any Web Table in One Click" />
+        </label>
+        <label class="field">
+          <span>Subheadline</span>
+          <input id="subheadline-input" type="text" value="100% local Chrome &amp; Edge MV3 extension — CSV, JSON, Markdown &amp; SQL." />
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>4. Style &amp; Frame</h2>
+        <label class="field">
+          <span>Background Theme</span>
+          <select id="bg-select">
+            <option value="midnight">Midnight Indigo</option>
+            <option value="emerald">Emerald SaaS</option>
+            <option value="ocean">Ocean Blue</option>
+            <option value="sunset">Warm Sunset</option>
+            <option value="slate">Clean Dark Slate</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Scale (<span id="scale-val">82</span>%)</span>
+          <input id="scale-input" type="range" min="50" max="95" value="82" />
+        </label>
+        <label class="check">
+          <input id="frame-check" type="checkbox" checked />
+          <span>Show macOS Browser Frame</span>
+        </label>
+      </section>
+    </aside>
+
+    <section class="preview-area">
+      <div class="canvas-wrap">
+        <canvas id="preview-canvas" width="1280" height="800"></canvas>
+      </div>
+      <p id="canvas-meta" class="meta">Canvas: 1280 × 800 px · 100% local rendering</p>
+    </section>
+  </main>
+
+  <dialog id="pro-dialog" class="dialog">
+    <div class="dialog-head">
+      <h3>Unlock StoreShot Pro</h3>
+      <button id="close-dialog-btn" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <p class="dialog-desc">
+      Remove the corner watermark and support StoreShot with a one-time $19 lifetime license key.
+    </p>
+    <a id="creem-buy-link" class="btn btn-accent full" href="https://www.creem.io/product/prod_5kXngiI7pQ8disR2Ueg8aS" target="_blank" rel="noopener noreferrer">
+      Buy Pro License ($19 Lifetime)
+    </a>
+    <div class="license-row">
+      <input id="license-key-input" type="text" placeholder="Paste Creem license key..." autocomplete="off" />
+      <button id="activate-key-btn" class="btn btn-primary">Activate</button>
+    </div>
+    <p id="license-status" class="status"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
