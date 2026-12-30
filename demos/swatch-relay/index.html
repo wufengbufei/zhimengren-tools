@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swatch Relay — Figma Plugin Demo & Reviewer Guide</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: #0b1120;
+      color: #f4f8ff;
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .mark {
+      width: 24px; height: 30px; border-radius: 6px;
+      background: #65ebba; box-shadow: 7px 0 #a697ff; margin-right: 8px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .sub { color: #9fb0cc; margin: 0 0 24px; }
+    .card {
+      background: #101827;
+      border: 1px solid #26354d;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #050811;
+      border: 1px solid #26354d;
+      display: block;
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; color: #65ebba; }
+    ol, ul { margin: 0; padding-left: 20px; color: #d5e1f5; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #1d2940;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #85f1cb;
+    }
+    a { color: #65ebba; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { color: #9fb0cc; font-size: 13px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true"></span>
+      <h1>Swatch Relay — Figma Plugin Testing Video</h1>
+    </header>
+    <p class="sub">CSS Variables &amp; Tailwind v4 color token exporter for Figma (Plugin ID: <code>1720100175483521186</code>)</p>
+
+    <section class="card">
+      <video controls autoplay muted playsinline preload="metadata">
+        <source src="./demo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="./demo.mp4">Download demo.mp4</a>.
+      </video>
+      <p class="meta">Direct video file: <a href="./demo.mp4">demo.mp4</a></p>
+    </section>
+
+    <section class="card">
+      <h2>How to Test (Figma Community Review Guide)</h2>
+      <ol>
+        <li>Open any Figma design file and select one or more frames or layers containing solid fills (e.g., rectangles or frames).</li>
+        <li>Run <strong>Swatch Relay</strong> from the Plugins menu.</li>
+        <li><strong>Free mode (offline, no login required):</strong> Leave Format on <code>CSS · Fills</code> and click <strong>Export</strong>. Deduplicated solid fills are exported as <code>:root</code> CSS custom properties. Click <strong>Copy code</strong> to copy the stylesheet snippet.</li>
+        <li><strong>Optional Pro mode ($15 one-time via Creem):</strong> Selecting <code>CSS · Fills + strokes · Pro</code> or <code>Tailwind v4 · Fills + strokes · Pro</code> unlocks stroke extraction and Tailwind v4 <code>@theme</code> output after entering a Creem license key. Without a license key, Pro formats display <code>Activate a Pro key first.</code> and free exports remain fully functional.</li>
+        <li><strong>Network &amp; Privacy:</strong> Only <code>https://api.creem.io</code> is declared in <code>networkAccess.allowedDomains</code> for license activation, validation, and device release. No Figma layer or design data ever leaves the local client.</li>
+      </ol>
+      <p class="meta">
+        Support: <a href="mailto:support@zhimengren.com.cn">support@zhimengren.com.cn</a> ·
+        Pro checkout (external Creem.io): <a href="https://www.creem.io/product/prod_2LEiyg2JyipR0x60GXQ4AV" target="_blank" rel="noopener noreferrer">creem.io/product/prod_2LEiyg2JyipR0x60GXQ4AV</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
